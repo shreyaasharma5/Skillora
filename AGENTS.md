@@ -1,0 +1,4 @@
+- Keep Skillora preview content in shared browser-safe data modules and reusable section components; this separates presentation from future service integrations.
+- Use leaf route metadata and a shared root navigation/footer; every major section remains independently navigable and shareable.
+- Keep all market, readiness and assistant previews explicitly illustrative until verified services exist; frontend actions must not simulate successful authentication or live AI.
+- Pre-optimize shared UI dependencies and reject outdated optimizer requests; serving stale dependency versions can mix React dispatchers in an open preview.
