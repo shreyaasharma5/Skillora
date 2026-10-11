@@ -138,19 +138,12 @@ export function Hero() {
             you aspire to join.
           </p>
           <div className="trust-logos" aria-label="Aspirational companies, not partners">
-            <span className="logo-tcs">tcs</span>
-            <span>Infosys</span>
-            <span className="logo-accenture">accenture</span>
-            <span>cognizant</span>
-            <span>WIPRO</span>
-            <span className="flex gap-2 items-center">
-              <span className="grid grid-cols-2 gap-0.5" aria-hidden="true">
-                {[1, 2, 3, 4].map((i) => (
-                  <i key={i} className="block w-2 h-2 bg-muted-foreground" />
-                ))}
-              </span>
-              Microsoft
-            </span>
+            <a className="trust-company-link logo-tcs" href="https://www.tcs.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit official TCS website">tcs</a>
+            <a className="trust-company-link" href="https://www.infosys.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit official Infosys website">Infosys</a>
+            <a className="trust-company-link logo-accenture" href="https://www.accenture.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit official Accenture website">accenture</a>
+            <a className="trust-company-link" href="https://www.cognizant.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit official Cognizant website">cognizant</a>
+            <a className="trust-company-link" href="https://www.wipro.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit official Wipro website">WIPRO</a>
+            <a className="trust-company-link logo-microsoft" href="https://www.microsoft.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit official Microsoft website"><span className="microsoft-mark" aria-hidden="true"><i/><i/><i/><i/></span>Microsoft</a>
           </div>
         </div>
         <p className="text-center text-[8px] text-subtle mt-3">
@@ -194,150 +187,29 @@ export function SectionHeading({
     </div>
   );
 }
+function guideSlug(value: string) { return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
 export function CareersSection() {
-  const [selected, setSelected] = useState<(typeof careers)[number] | null>(null);
   return (
-    <section className="section">
-      <div className="site-container">
-        <SectionHeading
-          kicker="FIND YOUR DIRECTION"
-          title="One future. Many possibilities."
-          description="You don't have to choose blindly. Explore a path that feels like you."
-          link="Explore all career paths"
-          to="/careers"
-        />
-        <div className="career-grid">
-          {careers.map((c) => (
-            <article className="career-card" key={c.name}>
-              <div className="card-top">
-                <div className={`icon-tile ${c.tone}`}>
-                  <c.icon />
-                </div>
-                <span className="small-tag">{c.tag}</span>
-              </div>
-              <h3>{c.name}</h3>
-              <p className="card-description">{c.description}</p>
-              <div className="chips">
-                {c.skills.map((s) => (
-                  <span className="chip" key={s}>
-                    {s}
-                  </span>
-                ))}
-              </div>
-              <div className="card-bottom">
-                <span className="flex items-center gap-1">
-                  <Route size={11} />
-                  {c.duration}
-                </span>
-                <Button
-                  variant="link"
-                  className="card-link h-auto p-0"
-                  onClick={() => setSelected(c)}
-                >
-                  Explore path <ArrowUpRight />
-                </Button>
-              </div>
-            </article>
-          ))}
-        </div>
-        <Dialog
-          open={!!selected}
-          onOpenChange={(open) => {
-            if (!open) setSelected(null);
-          }}
-        >
-          <DialogContent>
-            <DialogTitle>{selected?.name}</DialogTitle>
-            <DialogDescription>
-              A suggested learning path — {selected?.duration}. Your pace and goals may vary.
-            </DialogDescription>
-            <div className="roadmap-list">
-              {selected?.steps.map((step, i) => (
-                <div key={step} className="roadmap-step">
-                  <span>{i + 1}</span>
-                  <p>{step}</p>
-                </div>
-              ))}
-            </div>
-            <Button asChild>
-              <Link to="/skills" onClick={() => setSelected(null)}>
-                Explore the skills <ArrowRight />
-              </Link>
-            </Button>
-          </DialogContent>
-        </Dialog>
-      </div>
-    </section>
+    <section className="section"><div className="site-container">
+      <SectionHeading kicker="FIND YOUR DIRECTION" title="One future. Many possibilities." description="You don't have to choose blindly. Explore a path that feels like you." link="Explore all career paths" to="/careers" />
+      <div className="career-grid">{careers.map((c) => <article className="career-card" key={c.name}>
+        <div className="card-top"><div className={`icon-tile ${c.tone}`}><c.icon /></div><span className="small-tag">{c.tag}</span></div>
+        <h3>{c.name}</h3><p className="card-description">{c.description}</p>
+        <div className="chips">{c.skills.map((skillName) => { const hasGuide = skills.some((item) => item.name.toLowerCase() === skillName.toLowerCase()); return hasGuide ? <a className="chip chip-link" key={skillName} href={`/guide/skill/${guideSlug(skillName)}`}>{skillName}</a> : <span className="chip" key={skillName}>{skillName}</span>; })}</div>
+        <div className="card-bottom"><span className="flex items-center gap-1"><Route size={11}/>{c.duration}</span><a className="card-link inline-flex items-center gap-1" href={`/guide/career/${guideSlug(c.name)}`}>Explore path <ArrowUpRight/></a></div>
+      </article>)}</div>
+    </div></section>
   );
 }
 export function SkillsSection() {
-  const [selected, setSelected] = useState<(typeof skills)[number] | null>(null);
   return (
-    <section className="section section-alt">
-      <div className="site-container">
-        <SectionHeading
-          kicker="LEARN WITH PURPOSE"
-          title="The right skills. In the right order."
-          description="From your first line of code to interview-ready confidence. A roadmap for every skill."
-          link="Explore the learning hub"
-          to="/skills"
-        />
-        <div className="skills-grid">
-          {skills.map((s) => (
-            <article key={s.name} className="skill-card">
-              <div className={`icon-tile skill-letter ${s.tone}`}>{s.symbol}</div>
-              <h3>{s.name}</h3>
-              <p className="card-description">{s.description}</p>
-              <div className="skill-meta">
-                <SlidersHorizontal />
-                {s.level}
-              </div>
-              <div className="skill-footer">
-                <span className="chip">{s.career}</span>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-6 w-6 text-muted-foreground"
-                  aria-label={`Explore ${s.name}`}
-                  onClick={() => setSelected(s)}
-                >
-                  <ArrowUpRight />
-                </Button>
-              </div>
-            </article>
-          ))}
-        </div>
-        <Dialog
-          open={!!selected}
-          onOpenChange={(o) => {
-            if (!o) setSelected(null);
-          }}
-        >
-          <DialogContent>
-            <DialogTitle>{selected?.name} learning roadmap</DialogTitle>
-            <DialogDescription>
-              {selected?.level}. Build fundamentals before moving to projects and practice.
-            </DialogDescription>
-            <div className="roadmap-list">
-              {selected?.topics.map((topic, i) => (
-                <div className="roadmap-step" key={topic}>
-                  <span>{i + 1}</span>
-                  <p>{topic}</p>
-                </div>
-              ))}
-            </div>
-            <p className="text-xs text-muted-foreground">
-              Curated lessons, assessments and certificates are planned for the full platform.
-            </p>
-            <Button asChild>
-              <Link to="/careers" onClick={() => setSelected(null)}>
-                See related career paths <ArrowRight />
-              </Link>
-            </Button>
-          </DialogContent>
-        </Dialog>
-      </div>
-    </section>
+    <section className="section section-alt"><div className="site-container">
+      <SectionHeading kicker="LEARN WITH PURPOSE" title="The right skills. In the right order." description="From your first line of code to interview-ready confidence. A roadmap for every skill." link="Explore the learning hub" to="/skills" />
+      <div className="skills-grid">{skills.map((s) => <article key={s.name} className="skill-card">
+        <div className={`icon-tile skill-letter ${s.tone}`}>{s.symbol}</div><h3>{s.name}</h3><p className="card-description">{s.description}</p>
+        <div className="skill-meta"><SlidersHorizontal/>{s.level}</div><div className="skill-footer"><span className="chip">{s.career}</span><a className="skill-explore-link" href={`/guide/skill/${guideSlug(s.name)}`} aria-label={`Explore ${s.name}`} title={`Explore ${s.name}`}><ArrowUpRight/></a></div>
+      </article>)}</div>
+    </div></section>
   );
 }
 export function SampleNotice({ text = "Illustrative data · Not live" }: { text?: string }) {
@@ -838,46 +710,93 @@ export function HiringSection() {
   );
 }
 export function FutureTools() {
+  const futureFeatures = [
+    {
+      number: "02",
+      icon: Award,
+      tone: "tone-amber",
+      title: "Achievements & Rewards",
+      text: "Celebrate completed roadmaps, finished projects, learning streaks, and challenge wins with milestones that make progress visible.",
+      details: ["Milestone badges", "Consistency streaks", "Challenge rewards"],
+    },
+    {
+      number: "03",
+      icon: Calendar,
+      tone: "tone-violet",
+      title: "Events & Tech Updates",
+      text: "Keep track of hackathons, coding contests, webinars, developer events, and opportunities made for students.",
+      details: ["Hackathons", "Coding contests", "Student events"],
+    },
+    {
+      number: "04",
+      icon: ClipboardCheck,
+      tone: "tone-green",
+      title: "Smart Study Planner",
+      text: "Turn your available hours into a realistic weekly plan, set daily goals, and check off tasks as you complete them.",
+      details: ["Weekly timetable", "Daily goals", "Task progress"],
+    },
+    {
+      number: "05",
+      icon: FileText,
+      tone: "tone-blue",
+      title: "Resume & Portfolio Studio",
+      text: "Create an ATS-friendly resume, present projects clearly, and get structured feedback on how to improve your profile.",
+      details: ["Resume builder", "Project portfolio", "ATS-aware feedback"],
+    },
+  ];
+
   return (
-    <section className="section section-alt">
+    <section className="section section-alt future-hub-section">
       <div className="site-container">
         <SectionHeading
-          kicker="MORE THAN A LEARNING PLATFORM"
-          title="Built for the whole journey."
-          description="Planned tools that connect your preparation, proof of skills, and next opportunity."
+          kicker="GROW BEYOND THE CLASSROOM"
+          title="A better learning journey, together."
+          description="Find your people, stay consistent, discover opportunities, and turn what you learn into something you can show."
         />
-        <div className="skills-grid">
-          {[
-            {
-              icon: Compass,
-              title: "Career Path Simulator",
-              text: "Compare career paths and the skills each one takes.",
-            },
-            {
-              icon: MessagesSquare,
-              title: "Interview & Resume Studio",
-              text: "Practice technical and HR interviews, refine your resume, and build portfolio projects.",
-            },
-            {
-              icon: Briefcase,
-              title: "Job Application Tracker",
-              text: "Saved → Applied → Assessment → Interview → Offer. Keep your journey organized.",
-            },
-            {
-              icon: Award,
-              title: "Verified Skill Passport",
-              text: "Showcase assessed skills, projects and verifiable certificates, with LinkedIn sharing.",
-            },
-          ].map((f) => (
-            <article className="skill-card" key={f.title}>
-              <div className="icon-tile">
-                <f.icon />
+        <div className="future-hub-grid">
+          <article className="future-community-card">
+            <div className="future-community-topline">
+              <div className="icon-tile tone-violet"><MessagesSquare /></div>
+              <span className="future-number">01 / COMMUNITY</span>
+            </div>
+            <h3>Peer Learning Community</h3>
+            <p>Learning feels easier when you don't have to figure everything out alone. Discuss doubts, find study partners, collaborate on projects, and share what you've learned.</p>
+            <div className="future-community-preview" aria-label="Community feature preview">
+              <div className="future-preview-row">
+                <span className="future-preview-avatar">Q</span>
+                <div><strong>Ask the community</strong><small>Get unstuck with peer explanations</small></div>
+                <span className="future-preview-arrow"><ArrowUpRight /></span>
               </div>
-              <h3>{f.title}</h3>
-              <p className="card-description">{f.text}</p>
-              <div className="small-tag inline-block mt-4">Coming with the full platform</div>
-            </article>
-          ))}
+              <div className="future-preview-row">
+                <span className="future-preview-avatar future-avatar-green">P</span>
+                <div><strong>Find a study partner</strong><small>Learn together and keep each other on track</small></div>
+                <span className="future-preview-arrow"><ArrowUpRight /></span>
+              </div>
+              <div className="future-preview-row">
+                <span className="future-preview-avatar future-avatar-amber">{`{ }`}</span>
+                <div><strong>Build something together</strong><small>Team up on projects and share feedback</small></div>
+                <span className="future-preview-arrow"><ArrowUpRight /></span>
+              </div>
+            </div>
+            <div className="future-card-footer"><span className="small-tag">Planned feature</span><span className="future-footer-note">Learn with people, not just pages</span></div>
+          </article>
+
+          <div className="future-feature-grid">
+            {futureFeatures.map((feature) => (
+              <article className="future-feature-card" key={feature.title}>
+                <div className="future-feature-heading">
+                  <div className={`icon-tile ${feature.tone}`}><feature.icon /></div>
+                  <span className="future-feature-number">{feature.number}</span>
+                </div>
+                <h3>{feature.title}</h3>
+                <p>{feature.text}</p>
+                <div className="future-feature-details">
+                  {feature.details.map((detail) => <span key={detail}>{detail}</span>)}
+                </div>
+                <div className="future-feature-footer"><span className="small-tag">Planned feature</span><ArrowUpRight aria-hidden="true" /></div>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>
