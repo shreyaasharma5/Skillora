@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SkillsSection } from "@/components/skillora/sections";
+import { SkillsSection, CareersSection } from "@/components/skillora/sections";
 import { pageHead } from "@/lib/skillora-data";
 import { FinalCTA } from "@/components/skillora/site-shell";
 export const Route = createFileRoute("/skills")({
   head: () =>
     pageHead(
-      "Build Skills With Purpose",
-      "Explore suggested roadmaps for programming, SQL, DSA, aptitude and core computer science.",
+      "Skills & Career Direction",
+      "Explore career paths first, then build the programming and technical skills needed to pursue them.",
       "/skills",
     ),
   component: Page,
@@ -15,12 +15,14 @@ function Page() {
   return (
     <>
       <div className="site-container page-intro">
-        <div className="section-kicker">SKILLORA / BUILD SKILLS WITH PURPOSE</div>
-        <h1>Your next skill starts here.</h1>
+        <div className="section-kicker">SKILLORA / YOUR LEARNING JOURNEY</div>
+        <h1>Explore first. Build skills next.</h1>
         <p>
-          Explore suggested roadmaps for programming, SQL, DSA, aptitude and core computer science.
+          New to coding or already preparing for a role? Start with career possibilities, discover the
+          skills behind each path, and open a focused learning guide whenever you're ready.
         </p>
       </div>
+      <CareersSection />
       <SkillsSection />
       <FinalCTA />
     </>

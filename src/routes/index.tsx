@@ -8,7 +8,6 @@ import {
   HowItWorks,
   AssistantSection,
   HiringSection,
-  FutureTools,
 } from "@/components/skillora/sections";
 import { FinalCTA } from "@/components/skillora/site-shell";
 import { pageHead } from "@/lib/skillora-data";
@@ -32,7 +31,6 @@ function Index() {
       <HowItWorks />
       <AssistantSection />
       <HiringSection />
-      <FutureTools />
       <FinalCTA />
     </>
   );

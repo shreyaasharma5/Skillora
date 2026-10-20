@@ -23,8 +23,26 @@ function CompleteProfilePage() {
     skill_interests: Array.isArray(metadata["skill_interests"]) ? metadata["skill_interests"].join(", ") : String(metadata["skill_interests"] ?? "Java, Python, DSA, SQL"),
     daily_study_minutes: String(metadata["daily_study_minutes"] ?? "60"),
   });
+  // This route is also the user's profile editor. Do not redirect users
+  // away merely because onboarding is complete; that caused the profile
+  // screen to flash briefly and then disappear after clicking the header.
   useEffect(() => {
-    if (profile?.onboarding_completed) window.location.replace("/");
+    if (!profile) return;
+    setForm((current) => ({
+      ...current,
+      full_name: profile.full_name ?? current.full_name,
+      phone: profile.phone ?? current.phone,
+      education_level: profile.education_level ?? current.education_level,
+      institution: profile.institution ?? current.institution,
+      degree: profile.degree ?? current.degree,
+      branch: profile.branch ?? current.branch,
+      graduation_year: String(profile.graduation_year ?? current.graduation_year),
+      target_role: profile.target_role ?? current.target_role,
+      skill_interests: Array.isArray(profile.skill_interests)
+        ? profile.skill_interests.join(", ")
+        : current.skill_interests,
+      daily_study_minutes: String(profile.daily_study_minutes ?? current.daily_study_minutes),
+    }));
   }, [profile]);
   const set = (key: keyof typeof form, value: string) => setForm((current) => ({ ...current, [key]: value }));
 

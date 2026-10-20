@@ -59,8 +59,8 @@ export function Header() {
   const [signIn, setSignIn] = useState(false);
   const links = [
     { to: "/" as const, name: "Home" },
-    { to: "/careers" as const, name: "Explore Careers" },
     { to: "/skills" as const, name: "Skills" },
+    { to: "/careers" as const, name: "Explore Careers" },
     { to: "/jobs" as const, name: "Jobs" },
     { to: "/placement-prep" as const, name: "Placement Prep" },
   ];

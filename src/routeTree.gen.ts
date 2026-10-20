@@ -20,6 +20,7 @@ import { Route as PlacementPrepRouteImport } from './routes/placement-prep'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SkillsRouteImport } from './routes/skills'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as GuideTypeSlugRouteImport } from './routes/guide.$type.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -76,6 +77,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GuideTypeSlugRoute = GuideTypeSlugRouteImport.update({
+  id: '/guide/$type/$slug',
+  path: '/guide/$type/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -89,6 +95,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/skills': typeof SkillsRoute
   '/terms': typeof TermsRoute
+  '/guide/$type/$slug': typeof GuideTypeSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -102,6 +109,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/skills': typeof SkillsRoute
   '/terms': typeof TermsRoute
+  '/guide/$type/$slug': typeof GuideTypeSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -116,6 +124,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/skills': typeof SkillsRoute
   '/terms': typeof TermsRoute
+  '/guide/$type/$slug': typeof GuideTypeSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -131,6 +140,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/skills'
     | '/terms'
+    | '/guide/$type/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -144,6 +154,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/skills'
     | '/terms'
+    | '/guide/$type/$slug'
   id:
     | '__root__'
     | '/'
@@ -157,6 +168,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/skills'
     | '/terms'
+    | '/guide/$type/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -171,6 +183,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   SkillsRoute: typeof SkillsRoute
   TermsRoute: typeof TermsRoute
+  GuideTypeSlugRoute: typeof GuideTypeSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -252,6 +265,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guide/$type/$slug': {
+      id: '/guide/$type/$slug'
+      path: '/guide/$type/$slug'
+      fullPath: '/guide/$type/$slug'
+      preLoaderRoute: typeof GuideTypeSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -267,6 +287,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   SkillsRoute: SkillsRoute,
   TermsRoute: TermsRoute,
+  GuideTypeSlugRoute: GuideTypeSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

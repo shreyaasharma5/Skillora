@@ -250,7 +250,7 @@ export const sampleJobs = [
 export function pageHead(title: string, description: string, path: string) {
   return {
     meta: [
-      { title: `${title} — Skillora` },
+      { title: "Skillora" },
       { name: "description", content: description },
       { property: "og:title", content: `${title} — Skillora` },
       { property: "og:description", content: description },

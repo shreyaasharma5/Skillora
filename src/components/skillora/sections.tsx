@@ -23,11 +23,9 @@ import {
   ShieldCheck,
   Clock,
   SlidersHorizontal,
-  FileText,
-  Award,
-  MessagesSquare,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import ParticleDrift from "@/components/ui/particle-drift";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { careers, skills, sampleJobs } from "@/lib/skillora-data";
 import { JourneyButton } from "./site-shell";
@@ -35,33 +33,31 @@ import heroImage from "@/assets/career-route.jpg";
 export function Hero() {
   return (
     <>
-      <section className="hero">
-        <img
-          src={heroImage}
-          className="hero-image"
-          width={1536}
-          height={1024}
-          alt="A luminous blue route ascending toward new possibilities"
-        />
-        <div className="site-container hero-inner">
-          <div className="hero-copy">
-            <div className="eyebrow-pill">
-              <Sparkles size={12} />
-              <span>Your potential. A clearer path.</span>
-              <ArrowRight size={11} />
+      <section className="agency-hero">
+        <div className="agency-hero-particle-bg" aria-hidden="true">
+          <ParticleDrift className="agency-particle-frame" mode="dark" speed={0.75} density={0.8} opacity={0.72} />
+        </div>
+        <div className="agency-hero-particle-overlay" aria-hidden="true" />
+        <div className="agency-hero-glow agency-hero-glow-one" aria-hidden="true" />
+        <div className="agency-hero-glow agency-hero-glow-two" aria-hidden="true" />
+        <div className="site-container agency-hero-layout">
+          <div className="agency-hero-copy">
+            <div className="agency-hero-kicker">
+              <span className="agency-kicker-dot" />
+              YOUR NEXT CHAPTER STARTS HERE
+              <ArrowUpRight size={13} />
             </div>
             <h1>
-              Stop Guessing.
+              Build your future.
               <br />
-              Start Building
-              <br />
-              <span>Your Career.</span>
+              <span>On your terms.</span>
             </h1>
-            <p>
-              Discover the right skills, explore real hiring opportunities, and get placement-ready
-              — all in one place. Your next chapter starts with a little direction.
+            <p className="agency-hero-description">
+              Find your direction, build in-demand skills, and get ready for the
+              opportunities you want. A clearer path from learning to landing your
+              first role.
             </p>
-            <div className="hero-actions">
+            <div className="hero-actions agency-hero-actions">
               <Button size="lg" asChild>
                 <Link to="/careers">
                   Explore Career Paths <ArrowRight />
@@ -69,65 +65,57 @@ export function Hero() {
               </Button>
               <JourneyButton label="Start Your Journey" variant="outline" className="h-10 px-5" />
             </div>
-            <div className="hero-reassurance">
-              <span>
-                <Check />
-                Free to explore
-              </span>
-              <span>
-                <Check />
-                No credit card required
-              </span>
-              <span>
-                <Check />
-                Made for students
-              </span>
+            <div className="hero-reassurance agency-hero-reassurance">
+              <span><Check /> Free to explore</span>
+              <span><Check /> Made for students</span>
+              <span><Check /> Learn at your own pace</span>
             </div>
-            <div className="hero-tagline">From Learning Skills to Landing Jobs.</div>
-          </div>
-          <div className="hero-preview">
-            <div className="flex items-center justify-between">
-              <span className="preview-label">YOUR CAREER, IN FOCUS</span>
-              <Sparkles size={13} className="text-violet" />
-            </div>
-            <div className="mini-career">
-              <div className="icon-tile">
-                <Code2 />
-              </div>
-              <div>
-                <div className="text-xs font-semibold">Software Developer</div>
-                <div className="text-[10px] text-muted-foreground mt-1">A path worth exploring</div>
-              </div>
-            </div>
-            <div className="match-row">
-              <span className="text-muted-foreground">Roadmap progress</span>
-              <span className="text-primary">72%</span>
-            </div>
-            <div className="track mt-2">
-              <div className="track-fill progress-72" />
-            </div>
-            <div className="chips">
-              <span className="chip">Java</span>
-              <span className="chip">DSA</span>
-              <span className="chip">SQL</span>
-            </div>
-            <div className="mt-4 pt-3 border-t border-border flex justify-between text-[9px]">
-              <span className="text-muted-foreground">Next up: Arrays & Strings</span>
-              <ArrowUpRight size={12} className="text-primary" />
+            <div className="agency-hero-bottomline">
+              <span className="agency-bottomline-rule" />
+              <span>FROM LEARNING SKILLS TO LANDING JOBS</span>
             </div>
           </div>
-          <div className="hero-notification">
-            <div className="icon-tile tone-green w-9 h-9">
-              <Check />
+
+          <div className="agency-hero-visual" aria-label="Illustration of a student's career progress">
+            <div className="agency-visual-grid" aria-hidden="true" />
+            <div className="agency-visual-orbit agency-visual-orbit-one" aria-hidden="true" />
+            <div className="agency-visual-orbit agency-visual-orbit-two" aria-hidden="true" />
+            <div className="agency-visual-topline">
+              <span><span className="agency-live-dot" /> YOUR CAREER DASHBOARD</span>
+              <span className="agency-visual-code">SK / 01</span>
             </div>
-            <div>
-              <div className="text-[11px] font-semibold">One step closer to job-ready.</div>
-              <div className="text-[9px] text-muted-foreground mt-1">
-                Learn. Practice. Build confidence.
+            <div className="agency-visual-main-card">
+              <div className="agency-visual-card-head">
+                <div>
+                  <span className="agency-card-eyebrow">YOUR NEXT MILESTONE</span>
+                  <h2>Software Developer</h2>
+                </div>
+                <div className="agency-code-icon"><Code2 size={22} /></div>
+              </div>
+              <p className="agency-visual-card-copy">A focused path from fundamentals to real-world projects.</p>
+              <div className="agency-progress-heading">
+                <span>Learning roadmap</span><strong>72%</strong>
+              </div>
+              <div className="agency-progress-track"><span /></div>
+              <div className="agency-skill-chips">
+                <span>Java</span><span>DSA</span><span>SQL</span><span>Projects</span>
+              </div>
+              <div className="agency-next-step">
+                <span className="agency-next-icon"><BookOpen size={16} /></span>
+                <span><small>NEXT STEP</small><strong>Arrays & Strings</strong></span>
+                <ArrowUpRight size={17} />
               </div>
             </div>
+            <div className="agency-floating-note agency-floating-note-top">
+              <span className="agency-note-icon"><Sparkles size={15} /></span>
+              <span><strong>Clear direction</strong><small>One step at a time</small></span>
+            </div>
+            <div className="agency-floating-note agency-floating-note-bottom">
+              <span className="agency-note-icon agency-note-icon-green"><Check size={16} /></span>
+              <span><strong>Progress that adds up</strong><small>Learn · Practice · Build</small></span>
+            </div>
+            <div className="agency-visual-caption"><span /> SMALL STEPS. BIG MOMENTUM.</div>
           </div>
-          <span className="hero-note">Illustrative product preview</span>
         </div>
       </section>
       <div className="trust-band">
@@ -153,6 +141,7 @@ export function Hero() {
     </>
   );
 }
+
 export function SectionHeading({
   kicker,
   title,
@@ -191,7 +180,7 @@ function guideSlug(value: string) { return value.toLowerCase().replace(/[^a-z0-9
 export function CareersSection() {
   return (
     <section className="section"><div className="site-container">
-      <SectionHeading kicker="FIND YOUR DIRECTION" title="One future. Many possibilities." description="You don't have to choose blindly. Explore a path that feels like you." link="Explore all career paths" to="/careers" />
+      <SectionHeading kicker="FIND YOUR DIRECTION" title="One future. Many possibilities." description="You don't have to choose blindly. Explore a path that feels like you, then open its skill guides below." />
       <div className="career-grid">{careers.map((c) => <article className="career-card" key={c.name}>
         <div className="card-top"><div className={`icon-tile ${c.tone}`}><c.icon /></div><span className="small-tag">{c.tag}</span></div>
         <h3>{c.name}</h3><p className="card-description">{c.description}</p>
@@ -704,99 +693,6 @@ export function HiringSection() {
             Official applications and personalized alerts will be available with verified hiring
             feeds.
           </p>
-        </div>
-      </div>
-    </section>
-  );
-}
-export function FutureTools() {
-  const futureFeatures = [
-    {
-      number: "02",
-      icon: Award,
-      tone: "tone-amber",
-      title: "Achievements & Rewards",
-      text: "Celebrate completed roadmaps, finished projects, learning streaks, and challenge wins with milestones that make progress visible.",
-      details: ["Milestone badges", "Consistency streaks", "Challenge rewards"],
-    },
-    {
-      number: "03",
-      icon: Calendar,
-      tone: "tone-violet",
-      title: "Events & Tech Updates",
-      text: "Keep track of hackathons, coding contests, webinars, developer events, and opportunities made for students.",
-      details: ["Hackathons", "Coding contests", "Student events"],
-    },
-    {
-      number: "04",
-      icon: ClipboardCheck,
-      tone: "tone-green",
-      title: "Smart Study Planner",
-      text: "Turn your available hours into a realistic weekly plan, set daily goals, and check off tasks as you complete them.",
-      details: ["Weekly timetable", "Daily goals", "Task progress"],
-    },
-    {
-      number: "05",
-      icon: FileText,
-      tone: "tone-blue",
-      title: "Resume & Portfolio Studio",
-      text: "Create an ATS-friendly resume, present projects clearly, and get structured feedback on how to improve your profile.",
-      details: ["Resume builder", "Project portfolio", "ATS-aware feedback"],
-    },
-  ];
-
-  return (
-    <section className="section section-alt future-hub-section">
-      <div className="site-container">
-        <SectionHeading
-          kicker="GROW BEYOND THE CLASSROOM"
-          title="A better learning journey, together."
-          description="Find your people, stay consistent, discover opportunities, and turn what you learn into something you can show."
-        />
-        <div className="future-hub-grid">
-          <article className="future-community-card">
-            <div className="future-community-topline">
-              <div className="icon-tile tone-violet"><MessagesSquare /></div>
-              <span className="future-number">01 / COMMUNITY</span>
-            </div>
-            <h3>Peer Learning Community</h3>
-            <p>Learning feels easier when you don't have to figure everything out alone. Discuss doubts, find study partners, collaborate on projects, and share what you've learned.</p>
-            <div className="future-community-preview" aria-label="Community feature preview">
-              <div className="future-preview-row">
-                <span className="future-preview-avatar">Q</span>
-                <div><strong>Ask the community</strong><small>Get unstuck with peer explanations</small></div>
-                <span className="future-preview-arrow"><ArrowUpRight /></span>
-              </div>
-              <div className="future-preview-row">
-                <span className="future-preview-avatar future-avatar-green">P</span>
-                <div><strong>Find a study partner</strong><small>Learn together and keep each other on track</small></div>
-                <span className="future-preview-arrow"><ArrowUpRight /></span>
-              </div>
-              <div className="future-preview-row">
-                <span className="future-preview-avatar future-avatar-amber">{`{ }`}</span>
-                <div><strong>Build something together</strong><small>Team up on projects and share feedback</small></div>
-                <span className="future-preview-arrow"><ArrowUpRight /></span>
-              </div>
-            </div>
-            <div className="future-card-footer"><span className="small-tag">Planned feature</span><span className="future-footer-note">Learn with people, not just pages</span></div>
-          </article>
-
-          <div className="future-feature-grid">
-            {futureFeatures.map((feature) => (
-              <article className="future-feature-card" key={feature.title}>
-                <div className="future-feature-heading">
-                  <div className={`icon-tile ${feature.tone}`}><feature.icon /></div>
-                  <span className="future-feature-number">{feature.number}</span>
-                </div>
-                <h3>{feature.title}</h3>
-                <p>{feature.text}</p>
-                <div className="future-feature-details">
-                  {feature.details.map((detail) => <span key={detail}>{detail}</span>)}
-                </div>
-                <div className="future-feature-footer"><span className="small-tag">Planned feature</span><ArrowUpRight aria-hidden="true" /></div>
-              </article>
-            ))}
-          </div>
         </div>
       </div>
     </section>

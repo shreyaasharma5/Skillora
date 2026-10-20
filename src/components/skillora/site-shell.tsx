@@ -2,7 +2,8 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Menu, Sparkles, Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { useAuth } from "@/components/auth/auth-provider";
+import { UserRound, LogOut } from "lucide-react";
 export function Brand() {
   return (
     <Link to="/" className="brand" aria-label="Skillora home">
@@ -17,50 +18,29 @@ export function JourneyButton({
   label = "Get Started Free",
   variant = "default",
   className = "",
-}: {
-  label?: string;
-  variant?: "default" | "outline" | "ghost";
-  className?: string;
-}) {
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <Button variant={variant} className={className} onClick={() => setOpen(true)}>
-        {label}
-        <ArrowRight />
-      </Button>
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent>
-          <div className="icon-tile">
-            <Sparkles />
-          </div>
-          <DialogTitle>Your next chapter starts here.</DialogTitle>
-          <DialogDescription>
-            Skillora is in preview. Account creation and personalized AI guidance are not
-            available yet — you can explore career roadmaps today, without an account.
-          </DialogDescription>
-          <div className="flex flex-wrap gap-3 mt-3">
-            <Button asChild onClick={() => setOpen(false)}>
-              <Link to="/careers">
-                Explore career paths <ArrowRight />
-              </Link>
-            </Button>
-            <Button variant="outline" onClick={() => setOpen(false)}>
-              Keep exploring
-            </Button>
-          </div>
-        </DialogContent>
-      </Dialog>
-    </>
-  );
+}: { label?: string; variant?: "default" | "outline" | "ghost"; className?: string }) {
+  const { user } = useAuth();
+  const handleClick = () => {
+    // CTAs must respect the current auth state: signed-in users go to their
+    // profile, while signed-out visitors go to account creation.
+    window.location.href = user ? "/placement-prep" : "/auth?mode=signup";
+  };
+  return <Button variant={variant} className={className} onClick={handleClick}>
+    {user ? "Start Placement Prep" : label}<ArrowRight />
+  </Button>;
 }
 export function Header() {
   const [menu, setMenu] = useState(false);
-  const [signIn, setSignIn] = useState(false);
+  const { user, profile, signOut } = useAuth();
+  const displayName = profile?.full_name || user?.user_metadata?.["full_name"] || user?.email?.split("@")[0] || "My Profile";
+  const handleSignOut = async () => {
+    await signOut();
+    window.location.replace("/auth?mode=signin");
+  };
   const links = [
     { to: "/" as const, name: "Home" },
-    { to: "/careers" as const, name: "Explore Careers" },
     { to: "/skills" as const, name: "Skills" },
+    { to: "/careers" as const, name: "Explore Careers" },
     { to: "/jobs" as const, name: "Jobs" },
     { to: "/placement-prep" as const, name: "Placement Prep" },
   ];
@@ -83,14 +63,23 @@ export function Header() {
             ))}
           </nav>
           <div className="header-actions">
-            <Button
-              variant="ghost"
-              className="header-signin text-muted-foreground"
-              onClick={() => setSignIn(true)}
-            >
-              Sign In
-            </Button>
-            <JourneyButton />
+            {user ? (
+              <>
+                <Button variant="ghost" className="header-signin text-muted-foreground" onClick={() => { window.location.href = "/complete-profile"; }}>
+                  <UserRound size={16} /> {displayName}
+                </Button>
+                <Button variant="outline" onClick={handleSignOut}>
+                  <LogOut size={16} /> Sign Out
+                </Button>
+              </>
+            ) : (
+              <>
+                <Button variant="ghost" className="header-signin text-muted-foreground" onClick={() => { window.location.href = "/auth?mode=signin"; }}>
+                  Sign In
+                </Button>
+                <JourneyButton />
+              </>
+            )}
             <Button
               className="mobile-menu-button"
               variant="ghost"
@@ -110,33 +99,17 @@ export function Header() {
                 {l.name}
               </Link>
             ))}
-            <Button
-              variant="outline"
-              onClick={() => {
-                setMenu(false);
-                setSignIn(true);
-              }}
-            >
-              Sign In
-            </Button>
+            {user ? (
+              <>
+                <Button variant="outline" onClick={() => { setMenu(false); window.location.href = "/complete-profile"; }}><UserRound size={16} /> {displayName}</Button>
+                <Button variant="outline" onClick={() => { setMenu(false); void handleSignOut(); }}><LogOut size={16} /> Sign Out</Button>
+              </>
+            ) : (
+              <Button variant="outline" onClick={() => { setMenu(false); window.location.href = "/auth?mode=signin"; }}>Sign In</Button>
+            )}
           </nav>
         )}
       </header>
-      <Dialog open={signIn} onOpenChange={setSignIn}>
-        <DialogContent>
-          <DialogTitle>Sign in is coming soon</DialogTitle>
-          <DialogDescription>
-            Skillora is currently a frontend preview. No accounts are created or credentials
-            collected. Explore the career paths and learning roadmaps while we prepare the full
-            experience.
-          </DialogDescription>
-          <Button asChild onClick={() => setSignIn(false)}>
-            <Link to="/careers">
-              Explore careers <ArrowRight />
-            </Link>
-          </Button>
-        </DialogContent>
-      </Dialog>
     </>
   );
 }
@@ -170,7 +143,7 @@ export function Footer() {
           <div>
             <Brand />
             <p className="footer-description">
-              From Learning Skills to Landing Jobs.
+              Skillora.
               <br />A clearer path from where you are to where you want to be.
             </p>
             <p className="mt-4 text-[10px] text-muted-foreground">
