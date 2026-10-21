@@ -57,7 +57,10 @@ Portfolio projects (user-reported, not independently verified):
 ${JSON.stringify(data.projects)}
 Placement assessment summary:
 ${data.assessmentSummary || "(no assessment results provided)"}`;
-    const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=" + encodeURIComponent(apiKey), {
+    const GEMINI_MODEL = "gemini-3.8-flash";
+
+const response = await fetch(
+  `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
